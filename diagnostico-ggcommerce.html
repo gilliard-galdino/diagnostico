@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de E-commerce — GG Commerce</title>
+<meta name="description" content="Descubra em 3 minutos se seu e-commerce está pronto para escalar ou ainda precisa de estrutura.">
+<meta property="og:title" content="Diagnóstico gratuito — GG Commerce">
+<meta property="og:description" content="8 perguntas. 3 minutos. Resultado personalizado com plano de ação.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: #888580;
+    --accent: #1D9E75;
+    --accent-light: #e1f5ee;
+    --accent-dark: #0f6e56;
+    --danger: #e24b4a;
+    --warning: #ef9f27;
+    --success: #1D9E75;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6; }
+
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem 4rem; }
+
+  .container { width: 100%; max-width: 560px; }
+
+  .brand { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; padding-bottom: 1.25rem; border-bottom: 0.5px solid var(--border); }
+  .brand-name { font-size: 14px; font-weight: 600; letter-spacing: .03em; color: var(--text); }
+  .brand-tag { font-size: 12px; color: var(--muted); }
+
+  .intro { margin-bottom: 2.5rem; }
+  .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; }
+  .intro h1 { font-size: clamp(22px, 5vw, 28px); font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: .75rem; }
+  .intro p { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+  .trust-row { display: flex; gap: 1.25rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .progress-wrap { margin-bottom: 1.75rem; }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: .5rem; }
+  .progress-bar { height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .4s ease; }
+
+  .q-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .q-num { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+  .q-text { font-size: 16px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: .5rem; }
+  .q-hint { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 1.25rem; padding: .75rem; background: var(--surface2); border-radius: var(--radius-sm); border-left: 2px solid var(--border2); }
+
+  .options { display: flex; flex-direction: column; gap: .5rem; }
+  .opt-btn { background: var(--surface2); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: .85rem 1rem; font-size: 14px; color: var(--text); text-align: left; cursor: pointer; transition: all .15s; line-height: 1.4; }
+  .opt-btn:hover { border-color: var(--border2); background: rgba(255,255,255,0.04); }
+  .opt-btn.selected { border-color: var(--accent); background: rgba(29,158,117,0.1); color: var(--text); }
+  .opt-btn.selected::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+
+  .result-wrap { display: none; }
+
+  .score-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; text-align: center; }
+  .score-label { font-size: 12px; color: var(--muted); margin-bottom: .5rem; }
+  .score-number { font-size: 48px; font-weight: 800; line-height: 1; margin-bottom: .25rem; }
+  .score-max { font-size: 14px; color: var(--muted); margin-bottom: 1rem; }
+  .score-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; letter-spacing: .04em; }
+  .badge-danger  { background: rgba(226,75,74,0.15);  color: #f09595; border: 0.5px solid rgba(226,75,74,0.3); }
+  .badge-warning { background: rgba(239,159,39,0.15); color: #fac775; border: 0.5px solid rgba(239,159,39,0.3); }
+  .badge-success { background: rgba(29,158,117,0.15); color: #5dcaa5; border: 0.5px solid rgba(29,158,117,0.3); }
+
+  .result-message { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; font-size: 15px; color: var(--text); line-height: 1.65; }
+
+  .areas-title { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .75rem; margin-top: 1.5rem; }
+  .area-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 1rem 1.25rem; margin-bottom: .5rem; border-left: 2px solid var(--danger); }
+  .area-card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: .25rem; }
+  .area-card-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .cta-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.75rem 1.5rem; margin-top: 1.5rem; text-align: center; }
+  .cta-card h2 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: .5rem; line-height: 1.3; }
+  .cta-card p { font-size: 14px; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+  .cta-main { display: block; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; padding: .9rem 1.5rem; border-radius: var(--radius-sm); text-decoration: none; margin-bottom: .75rem; transition: background .15s; }
+  .cta-main:hover { background: var(--accent-dark); }
+  .cta-note { font-size: 12px; color: var(--muted); }
+
+  .footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 0.5px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+  .footer-brand { font-size: 13px; font-weight: 600; color: var(--text); }
+  .footer-links { font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 480px) {
+    body { padding: 1.25rem .75rem 3rem; }
+    .cta-card { padding: 1.25rem 1rem; }
+    .q-card { padding: 1.25rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progress-fill, .opt-btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="brand">
+    <span class="brand-name">GG Commerce</span>
+    <span class="brand-tag">ggcommerce.com.br</span>
+  </div>
+
+  <div class="intro" id="intro-block">
+    <div class="eyebrow">Diagnóstico gratuito</div>
+    <h1>Seu e-commerce está pronto para escalar?</h1>
+    <p>8 perguntas. 3 minutos. Você descobre exatamente onde sua operação está travando — e o que resolver primeiro.</p>
+    <div class="trust-row">
+      <div class="trust-item"><div class="trust-dot"></div>+50 projetos estruturados</div>
+      <div class="trust-item"><div class="trust-dot"></div>Desde 2013 no mercado digital</div>
+      <div class="trust-item"><div class="trust-dot"></div>100% gratuito</div>
+    </div>
+  </div>
+
+  <div id="quiz-block">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-label">Pergunta 1 de 8</span>
+        <span id="q-pct">12%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress" style="width:12%"></div></div>
+    </div>
+
+    <div class="q-card" id="q-card">
+      <div class="q-num" id="q-num">01 / 08</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-hint" id="q-hint"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+  </div>
+
+  <div class="result-wrap" id="result-block">
+    <div class="score-card">
+      <div class="score-label">Pontuação de risco estrutural</div>
+      <div class="score-number" id="r-score">0</div>
+      <div class="score-max">de 16 pontos</div>
+      <div class="score-badge" id="r-badge"></div>
+    </div>
+
+    <div class="result-message" id="r-message"></div>
+
+    <div id="r-areas"></div>
+
+    <div class="cta-card">
+      <h2 id="cta-h"></h2>
+      <p id="cta-p"></p>
+      <a class="cta-main" id="cta-link" href="#" target="_blank">Falar com Gilliard no WhatsApp</a>
+      <div class="cta-note">Resposta em até 24 horas · Sem compromisso</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-brand">GG Commerce</div>
+    <div class="footer-links">(81) 98160-1220 · contato@ggcommerce.com.br</div>
+  </div>
+
+</div>
+
+<script>
+var questions = [
+  {
+    text: "Quando você aumenta o investimento em anúncios, o faturamento acompanha proporcionalmente?",
+    hint: "Isso revela se a estrutura do seu funil sustenta escala — ou se você está comprando faturamento no improviso.",
+    options: ["Sim, o retorno acompanha o investimento", "Às vezes — resultado inconsistente", "Não — invisto mais e o retorno cai"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Você sabe qual produto gera mais lucro real na sua loja?",
+    hint: "Lucro real = faturamento menos custo do produto, frete, taxa da plataforma e imposto. Não apenas o mais vendido.",
+    options: ["Sei exatamente, tenho esse controle", "Tenho uma ideia, mas sem dados precisos", "Não tenho esse controle"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Com que frequência você troca de agência, freelancer ou ferramenta de marketing?",
+    hint: "Trocas frequentes são sintoma de falta de estrutura estratégica — não de falta de bom fornecedor.",
+    options: ["Tenho parceiros estáveis há mais de 1 ano", "Troquei 1 ou 2 vezes nos últimos 12 meses", "Troco com frequência e os resultados não melhoram"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Qual é a taxa de conversão do seu site hoje?",
+    hint: "Taxa de conversão = pedidos ÷ visitas. Média saudável para e-commerce: acima de 1,5%.",
+    options: ["Acima de 1,5% — acompanho regularmente", "Abaixo de 1,5%", "Não acompanho essa métrica"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Você tem metas mensais definidas para faturamento, ticket médio e conversão?",
+    hint: "Sem metas formalizadas não há como saber se você está crescendo ou apenas oscilando.",
+    options: ["Sim, acompanho as três métricas todo mês", "Tenho meta de faturamento, mas não as outras", "Não tenho metas formalizadas"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Como são tomadas as decisões de campanhas, preços e mix de produtos?",
+    hint: "Decisões baseadas em dados têm resultado previsível. Decisões por intuição têm resultado aleatório.",
+    options: ["Com base em dados e análise de performance", "Misto — alguns dados, muita intuição", "Principalmente por feeling e experiência"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Qual percentual das suas vendas vem de clientes que já compraram antes?",
+    hint: "Recompra baixa significa custo de aquisição alto e crescimento insustentável a médio prazo.",
+    options: ["Mais de 30% são clientes recorrentes", "Entre 10% e 30%", "Menos de 10% — ou não sei"],
+    points: [0, 1, 2]
+  },
+  {
+    text: "Se você parasse de veicular anúncios amanhã, quanto tempo seu e-commerce sobreviveria com vendas orgânicas?",
+    hint: "Dependência total de tráfego pago é um risco estrutural. Qualquer instabilidade no Meta ou Google derruba o faturamento.",
+    options: ["Meses — tenho base orgânica sólida", "Algumas semanas com queda significativa", "Dias — dependência quase total de anúncios"],
+    points: [0, 1, 2]
+  }
+];
+
+var weakAreas = [
+  { title: "Funil de vendas", text: "Seu tráfego não está convertendo proporcionalmente ao investimento. O problema provavelmente está na oferta ou na página de produto — não no anúncio." },
+  { title: "Gestão de margem", text: "Sem saber qual produto gera mais lucro real, você pode estar escalando o que drena caixa sem perceber." },
+  { title: "Gestão de parceiros", text: "Trocar de agência não resolve o problema se a estratégia não estiver clara. O briefing precisa partir de dentro." },
+  { title: "Taxa de conversão", text: "Uma taxa abaixo de 1,5% significa que você está pagando por tráfego que não vira venda. Otimizar a conversão tem retorno imediato." },
+  { title: "Planejamento e metas", text: "Sem metas claras, qualquer resultado parece aceitável. O crescimento vira oscilação — você não sabe se está avançando." },
+  { title: "Decisão baseada em dados", text: "Decisões por intuição funcionam até certo ponto. A partir de R$30k/mês, elas custam caro e criam padrões difíceis de reverter." },
+  { title: "Retenção de clientes", text: "Recompra baixa significa que você paga para adquirir o mesmo cliente repetidas vezes. LTV baixo torna o crescimento insustentável." },
+  { title: "Dependência de tráfego pago", text: "Sem canal orgânico, qualquer instabilidade no Meta ou Google derruba seu faturamento. Você não tem colchão de segurança." }
+];
+
+var current = 0;
+var answers = [];
+var score = 0;
+
+function renderQ() {
+  var q = questions[current];
+  var n = current + 1;
+  document.getElementById('q-label').textContent = 'Pergunta ' + n + ' de 8';
+  document.getElementById('q-pct').textContent = Math.round(n / 8 * 100) + '%';
+  document.getElementById('progress').style.width = (n / 8 * 100) + '%';
+  document.getElementById('q-num').textContent = (n < 10 ? '0' + n : n) + ' / 08';
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-hint').textContent = q.hint;
+  var opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  q.options.forEach(function(o, i) {
+    var btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = o;
+    btn.onclick = function() { pick(i); };
+    opts.appendChild(btn);
+  });
+}
+
+function pick(i) {
+  var btns = document.querySelectorAll('.opt-btn');
+  btns.forEach(function(b){ b.classList.remove('selected'); b.onclick = null; });
+  btns[i].classList.add('selected');
+  answers[current] = i;
+  score += questions[current].points[i];
+  setTimeout(function() {
+    current++;
+    if (current < questions.length) {
+      renderQ();
+    } else {
+      showResult();
+    }
+  }, 450);
+}
+
+function showResult() {
+  document.getElementById('quiz-block').style.display = 'none';
+  document.getElementById('intro-block').style.display = 'none';
+  var r = document.getElementById('result-block');
+  r.style.display = 'block';
+
+  document.getElementById('r-score').textContent = score;
+
+  var badge = document.getElementById('r-badge');
+  var msg = document.getElementById('r-message');
+  var ctaH = document.getElementById('cta-h');
+  var ctaP = document.getElementById('cta-p');
+  var ctaLink = document.getElementById('cta-link');
+  var wtxt = '';
+
+  if (score <= 4) {
+    badge.className = 'score-badge badge-success';
+    badge.textContent = 'Estrutura sólida';
+    msg.textContent = 'Seu e-commerce tem uma base bem construída. O próximo passo é otimização e escala — mas só vale crescer o que já funciona com consistência. Uma revisão estratégica garante que você não está deixando margem e oportunidades na mesa.';
+    ctaH.textContent = 'Quer identificar onde ainda dá para crescer?';
+    ctaP.textContent = 'Uma sessão de diagnóstico pode revelar oportunidades que os dados ainda não estão mostrando claramente.';
+    wtxt = 'Fiz+o+diagn%C3%B3stico+da+GG+Commerce+e+tive+pontua%C3%A7%C3%A3o+baixa+(estrutura+s%C3%B3lida).+Quero+entender+como+otimizar+ainda+mais.';
+  } else if (score <= 9) {
+    badge.className = 'score-badge badge-warning';
+    badge.textContent = 'Estrutura parcial';
+    msg.textContent = 'Você tem partes funcionando bem, mas há gargalos claros que estão limitando seu crescimento. Escalar agora sem resolver esses pontos vai amplificar os problemas — não os resultados. O caminho é identificar a ordem certa de ataque.';
+    ctaH.textContent = 'Quer um plano claro do que resolver primeiro?';
+    ctaP.textContent = 'O diagnóstico da GG Commerce mapeia exatamente quais gargalos têm mais impacto no seu faturamento — e a sequência certa de ataque.';
+    wtxt = 'Fiz+o+diagn%C3%B3stico+da+GG+Commerce+e+tive+pontua%C3%A7%C3%A3o+m%C3%A9dia+(estrutura+parcial).+Quero+entender+o+que+resolver+primeiro.';
+  } else {
+    badge.className = 'score-badge badge-danger';
+    badge.textContent = 'Estrutura frágil';
+    msg.textContent = 'Seu e-commerce está crescendo no improviso. Qualquer aceleração agora — mais tráfego, mais produto, mais campanha — vai amplificar os problemas, não os resultados. Antes de escalar, é preciso estruturar a base.';
+    ctaH.textContent = 'Seu e-commerce precisa de estrutura antes de qualquer escala.';
+    ctaP.textContent = 'Em 90 dias a GG Commerce organiza dados, funil, métricas e decisões — transformando improviso em previsibilidade e crescimento sustentável.';
+    wtxt = 'Fiz+o+diagn%C3%B3stico+da+GG+Commerce+e+tive+pontua%C3%A7%C3%A3o+alta+(estrutura+fr%C3%A1gil).+Quero+entender+como+estruturar+meu+e-commerce.';
+  }
+
+  ctaLink.href = 'https://wa.me/5581981601220?text=' + wtxt;
+
+  var areasHtml = '';
+  var hasAreas = false;
+  answers.forEach(function(a, i) {
+    if (questions[i].points[a] >= 1) {
+      hasAreas = true;
+      areasHtml += '<div class="area-card"><div class="area-card-title">' + weakAreas[i].title + '</div><div class="area-card-text">' + weakAreas[i].text + '</div></div>';
+    }
+  });
+
+  if (hasAreas) {
+    document.getElementById('r-areas').innerHTML = '<div class="areas-title">Pontos de atenção identificados</div>' + areasHtml;
+  }
+}
+
+renderQ();
+</script>
+</body>
+</html>
